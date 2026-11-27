@@ -187,6 +187,13 @@ a{color:var(--jade-deep)}
 .dd-add{display:grid;grid-template-columns:1fr;gap:8px}
 .dd-add .field{min-width:0}
 .dd-add .btn{width:100%}
+
+/* 날짜 입력: 브라우저 기본 표시 대신 한중 병기 안내를 씁니다 / 日期框用双语提示替代浏览器默认文案 */
+.datewrap{position:relative;min-width:0}
+.datewrap input[type="date"]{width:100%;color:transparent}
+.datewrap input[type="date"]:valid{color:var(--ink)}
+.datehint{position:absolute;left:4px;right:26px;top:12px;font-size:14px;color:var(--ink-3);pointer-events:none;line-height:1.3;white-space:nowrap;overflow:hidden}
+.datewrap input[type="date"]:valid + .datehint{display:none}
 .dd-list{list-style:none;padding:0;margin:8px 0 0}
 .dd-item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;
   border-bottom:1px dashed var(--rule);padding:8px 0}
@@ -377,7 +384,10 @@ a{color:var(--jade-deep)}
       <div class="dd-add">
         <input class="field" id="ddName" type="text" maxlength="24"
                placeholder="일정 이름 / 日程名称" autocomplete="off" aria-label="일정 이름 / 日程名称">
-        <input class="field" id="ddDate" type="date" aria-label="날짜 / 日期" style="min-height:44px">
+        <div class="datewrap">
+          <input class="field" id="ddDate" type="date" required aria-label="날짜 / 日期" style="min-height:44px">
+          <span class="datehint">날짜 / 日期</span>
+        </div>
         <button class="btn solid" id="ddAdd" type="button">추가 <span class="zh">添加</span></button>
       </div>
       <p id="ddErr" class="note" role="status" aria-live="polite" style="color:var(--alert);display:none"></p>
