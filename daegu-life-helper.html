@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유학 생활 도우미 / 留学生活助手</title>
+<meta name="description" content="대구 유학 생활에 매일 쓰는 네 가지 도구 — 할 일, D-Day, 환율, 생활 표현. / 大邱留学生活每天用到的四件工具。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2313201C'/%3E%3Crect x='6' y='7' width='20' height='18' fill='%23FBFDFA'/%3E%3Crect x='9' y='12' width='14' height='1.5' fill='%231D6B54'/%3E%3Crect x='9' y='16' width='11' height='1.5' fill='%2313201C'/%3E%3Crect x='9' y='20' width='8' height='1.5' fill='%2313201C'/%3E%3Crect x='6' y='7' width='20' height='2' fill='%23FCE15C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Black+Han+Sans&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;700&amp;display=swap">
+<style>
+/* ===== 设计令牌 / tokens ===== */
+:root{
+  --paper:#E7ECE8;
+  --sheet:#FBFDFA;
+  --ink:#13201C;
+  --ink-2:#55645E;
+  --ink-3:#8A9993;
+  --rule:#C4D1CA;
+  --jade:#1D6B54;
+  --jade-deep:#12463A;
+  --mark:#FCE15C;
+  --alert:#A6372B;
+  --grid:26px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-width:320px;
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(to bottom, rgba(19,32,28,.055) 0 1px, transparent 1px var(--grid)),
+    repeating-linear-gradient(to right, rgba(19,32,28,.045) 0 1px, transparent 1px var(--grid));
+  color:var(--ink);
+  font-family:"Noto Sans KR","Noto Sans SC","Malgun Gothic","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font:inherit;color:inherit}
+a{color:var(--jade-deep)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+.zh{
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  color:var(--ink-2);
+}
+
+/* ===== 版头：running head ===== */
+.runninghead{
+  background:var(--ink);
+  color:#DCE6E1;
+  font-size:.76rem;
+  letter-spacing:.04em;
+  border-bottom:3px solid var(--mark);
+}
+.runninghead .in{
+  max-width:1180px;margin:0 auto;padding:9px 16px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.runninghead .zh{color:#9FB3AB;font-size:.72rem}
+
+/* ===== 主标题区 ===== */
+.hero{padding:30px 0 26px}
+.hero-grid{display:grid;gap:22px}
+.hero h1{
+  font-family:"Black Han Sans","Noto Sans SC",sans-serif;
+  font-weight:400;
+  font-size:clamp(2.4rem,8.4vw,4.9rem);
+  line-height:1.04;
+  letter-spacing:-.015em;
+  max-width:16ch;
+}
+.hero h1 .hl{
+  background-image:linear-gradient(transparent 47%, var(--mark) 47%, var(--mark) 90%, transparent 90%);
+}
+.hero .sub-zh{
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-weight:700;
+  font-size:clamp(.95rem,2.6vw,1.15rem);
+  letter-spacing:.34em;
+  color:var(--ink-2);
+  margin-top:14px;
+}
+.hero .lede{
+  margin-top:16px;max-width:46ch;font-size:.95rem;color:var(--ink-2);
+}
+.hero .lede .zh{display:block;margin-top:4px;font-size:.88rem}
+
+/* 今日便条 */
+.slip{
+  background:var(--sheet);
+  border:1px solid var(--rule);
+  box-shadow:4px 4px 0 rgba(19,32,28,.05);
+  padding:14px 16px 16px;
+}
+.slip .cap{font-size:.72rem;letter-spacing:.06em;color:var(--ink-3)}
+.slip .datekr{font-size:clamp(1.5rem,5vw,1.95rem);font-weight:700;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.slip .datezh{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:.82rem;color:var(--ink-2);margin-top:2px}
+.slip hr{border:0;border-top:1px solid var(--rule);margin:12px 0}
+.slip .stat{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.86rem}
+.slip .stat strong{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:rgba(19,32,28,.1);margin-top:8px;position:relative;overflow:hidden}
+.bar span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--jade);transition:width .35s ease}
+
+/* ===== 四张工作表 ===== */
+.modules{display:grid;gap:18px;grid-template-columns:1fr}
+.sheet{
+  background:var(--sheet);
+  border:1px solid var(--rule);
+  box-shadow:4px 4px 0 rgba(19,32,28,.05);
+  padding:16px 16px 18px;
+  display:flex;flex-direction:column;min-width:0;
+}
+.sh{
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;
+  border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px;
+}
+.sh h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.16rem;line-height:1.3}
+.sh .zh{display:block;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:.72rem;letter-spacing:.06em;margin-top:2px}
+.sh .count{font-size:.78rem;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh .count .zh{display:inline;font-size:.72rem}
+
+/* 通用输入 */
+.field{
+  width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;
+  padding:8px 2px;font-family:inherit;font-size:16px;color:var(--ink);
+  border-radius:0;min-height:44px;
+}
+.field::placeholder{color:var(--ink-3)}
+.field:focus{outline:none;border-bottom-color:var(--ink)}
+.field:focus-visible{box-shadow:0 2px 0 var(--ink)}
+
+/* 通用按钮 */
+.btn{
+  border:1px solid var(--ink);background:transparent;color:var(--ink);
+  padding:0 14px;min-height:44px;cursor:pointer;
+  font-size:.85rem;font-weight:500;letter-spacing:.01em;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:background-color .15s ease,color .15s ease;
+}
+.btn:hover{background:var(--ink);color:var(--sheet)}
+.btn:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.btn.solid{background:var(--jade);border-color:var(--jade);color:var(--sheet)}
+.btn.solid:hover{background:var(--jade-deep);border-color:var(--jade-deep)}
+.btn.quiet{border-color:var(--rule);color:var(--ink-2);min-height:36px;padding:0 10px;font-size:.78rem}
+.btn.quiet:hover{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.btn .zh{color:var(--ink-3);font-size:.78rem}
+.btn:hover .zh,.btn.solid .zh{color:inherit;opacity:.85}
+
+/* 待办 */
+.todo-add{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.todo-add .field{min-width:0}
+.todo-list{list-style:none;padding:0;margin:6px 0 0}
+.todo-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;
+  border-bottom:1px dashed var(--rule);padding:4px 0;
+}
+.todo-item:last-child{border-bottom:0}
+.todo-item .hit{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+.ck{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;
+  border:1.5px solid var(--ink);background:transparent;position:relative;cursor:pointer;margin:0;border-radius:0}
+.ck:checked{background:var(--jade);border-color:var(--jade)}
+.ck:checked::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(40deg)}
+.ck:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.todo-item .txt{min-width:0;padding:10px 0;font-size:.96rem;overflow-wrap:anywhere}
+.todo-item .txt .zh{display:block;font-size:.78rem;color:var(--ink-3)}
+.todo-item.done .txt{color:var(--ink-3);text-decoration:line-through}
+.todo-item.done .txt .zh{text-decoration:none}
+
+/* 图标按钮 */
+.iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border:0;background:transparent;cursor:pointer;color:var(--ink-3);padding:0}
+.iconbtn:hover{color:var(--alert);background:rgba(19,32,28,.05)}
+.iconbtn:focus-visible{outline:2px solid var(--jade);outline-offset:-4px}
+.iconbtn svg{width:16px;height:16px}
+
+/* 空状态 */
+.empty{padding:22px 2px 18px;color:var(--ink-2);font-size:.9rem;border-top:0}
+.empty .zh{display:block;font-size:.82rem;margin-top:2px;color:var(--ink-3)}
+
+/* D-Day */
+.dd-add{display:grid;grid-template-columns:1fr;gap:8px}
+.dd-add .field{min-width:0}
+.dd-add .btn{width:100%}
+.dd-list{list-style:none;padding:0;margin:8px 0 0}
+.dd-item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;
+  border-bottom:1px dashed var(--rule);padding:8px 0}
+.dd-item:last-child{border-bottom:0}
+.dd-item .name{min-width:0;font-size:.95rem;font-weight:500;overflow-wrap:anywhere}
+.dd-item .when{display:block;font-size:.75rem;color:var(--ink-3);font-weight:400}
+.badge{
+  font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums;
+  border:1px solid var(--jade);color:var(--jade-deep);padding:2px 8px;white-space:nowrap;
+}
+.badge.today{background:var(--mark);border-color:var(--ink);color:var(--ink)}
+.badge.past{border-color:var(--rule);color:var(--ink-3)}
+
+/* 汇率 */
+.seg{display:flex;border:1px solid var(--ink);width:100%}
+.seg button{
+  flex:1 1 0;min-width:0;min-height:44px;border:0;background:transparent;cursor:pointer;
+  font-size:.82rem;padding:4px 6px;line-height:1.25;
+}
+.seg button .zh{display:block;font-size:.72rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.seg button[aria-pressed="true"] .zh{color:#B6C6BF}
+.seg button:focus-visible{outline:2px solid var(--jade);outline-offset:-4px}
+.amount{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:14px}
+.amount .unit{font-size:.85rem;color:var(--ink-2);padding-bottom:12px;white-space:nowrap}
+.result-line{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.result-line .cap{font-size:.72rem;color:var(--ink-3);letter-spacing:.04em}
+.result-num{
+  font-size:clamp(1.7rem,6.4vw,2.35rem);font-weight:700;line-height:1.16;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+.result-num .unit{font-size:.85rem;font-weight:500;color:var(--ink-2);margin-left:4px}
+.rate-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:14px;font-size:.8rem;color:var(--ink-2)}
+.rate-row input{width:88px;min-height:32px;border:1px solid var(--rule);background:transparent;
+  padding:2px 6px;font:inherit;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rate-row input:focus{outline:none;border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.note{margin-top:14px;font-size:.75rem;color:var(--ink-3);line-height:1.55}
+.note .zh{display:block}
+
+/* 빠른 참고 표 / 快速参考表 */
+.ref{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+.ref .cap{font-size:.72rem;color:var(--ink-3);letter-spacing:.04em;margin-bottom:2px}
+.ref-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:4px 0;border-bottom:1px dashed var(--rule);font-size:.82rem}
+.ref-row:last-child{border-bottom:0}
+.ref-row .v{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+
+/* 表达卡片 */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{
+  border:1px solid var(--rule);background:transparent;cursor:pointer;
+  padding:0 12px;min-height:44px;font-size:.84rem;line-height:1.2;
+}
+.tab .zh{display:block;font-size:.72rem}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.tab[aria-selected="true"] .zh{color:#B6C6BF}
+.tab:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.cards{display:grid;gap:10px;grid-template-columns:1fr}
+.pcard{
+  border:1px solid var(--rule);background:linear-gradient(180deg,#fff 0%,#FCFEFB 100%);
+  padding:12px 12px 10px;display:grid;gap:2px;position:relative;min-width:0;
+}
+.pcard .kr{font-size:.98rem;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+.pcard .zh{font-size:.82rem;color:var(--ink-2);overflow-wrap:anywhere}
+.pcard .copy{
+  justify-self:start;margin-top:6px;border:1px solid var(--rule);background:transparent;
+  min-height:44px;min-width:72px;padding:0 12px;font-size:.75rem;color:var(--ink-2);cursor:pointer;
+}
+.pcard .copy:hover{background:var(--jade);border-color:var(--jade);color:var(--sheet)}
+.pcard .copy:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.hit44{min-height:44px;display:inline-flex;align-items:center}
+
+/* 카드 하단 문장은 항상 카드 바닥에 붙입니다 / 卡片底部说明贴底 */
+.m-rate .note,.m-phrase .note{margin-top:auto;padding-top:14px}
+
+/* 页脚 */
+.foot{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--ink-3)}
+.foot .zh{font-size:.74rem}
+
+/* 吐司 */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);
+  background:var(--ink);color:var(--sheet);padding:10px 16px;font-size:.86rem;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  max-width:calc(100vw - 32px);z-index:50;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .zh{color:#B6C6BF;font-size:.78rem}
+
+/* ===== 断点 ===== */
+@media (min-width:620px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .dd-add{grid-template-columns:1fr 152px auto}
+  .dd-add .btn{width:auto}
+}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.55fr .85fr;align-items:end;gap:28px}
+  .modules{grid-template-columns:repeat(12,1fr)}
+  .m-todo{grid-column:span 7}
+  .m-dday{grid-column:span 5}
+  .m-rate{grid-column:span 5}
+  .m-phrase{grid-column:span 7}
+}
+@media (min-width:1100px){
+  .wrap{padding:0 24px 64px}
+  .runninghead .in{padding:9px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="runninghead">
+  <div class="in">
+    <span>대구 유학 생활 기록 <span class="zh">大邱留学生活记录</span></span>
+    <span>2026 가을 학기 <span class="zh">2026 秋季学期</span></span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== 标题区 / hero ===== -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>유학 <span class="hl">생활</span> 도우미</h1>
+        <p class="sub-zh">留学生活助手</p>
+        <p class="lede">할 일, 시험 날짜, 환율, 매일 쓰는 말. 네 가지만 한 장에 모았습니다.
+          <span class="zh">待办、考试日期、汇率、每天要用的话——四件事，收在一张纸上。</span>
+        </p>
+      </div>
+
+      <aside class="slip" aria-label="오늘의 요약 / 今日概览">
+        <p class="cap">오늘 / 今天</p>
+        <p class="datekr" id="todayKr">11월 27일 (금)</p>
+        <p class="datezh" id="todayZh">2026年11月27日 星期五</p>
+        <hr>
+        <div class="stat">
+          <span>할 일 완료 <span class="zh">待办完成</span></span>
+          <strong id="statStat">0 / 0</strong>
+        </div>
+        <div class="bar" aria-hidden="true"><span id="statBar"></span></div>
+        <div class="stat" style="margin-top:12px">
+          <span>가장 가까운 일정 <span class="zh">最近的日程</span></span>
+          <strong id="statNext" style="text-align:right">—</strong>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ===== 四张工作表 / 四张工作表 ===== -->
+  <main class="modules">
+
+    <!-- 01 할 일 -->
+    <section class="sheet m-todo" aria-labelledby="h-todo">
+      <div class="sh">
+        <h2 id="h-todo">할 일 <span class="zh">待办清单</span></h2>
+        <span class="count" id="todoCount">0 <span class="zh">개 / 项</span></span>
+      </div>
+
+      <div class="todo-add">
+        <label for="todoInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">할 일 입력 / 输入待办</label>
+        <input class="field" id="todoInput" type="text" maxlength="60"
+               placeholder="예: 장학금 서류 제출 / 例：提交奖学金材料" autocomplete="off">
+        <button class="btn solid" id="todoAdd" type="button">추가 <span class="zh">添加</span></button>
+      </div>
+      <p id="todoErr" class="note" role="status" aria-live="polite" style="color:var(--alert);display:none"></p>
+
+      <ul class="todo-list" id="todoList"></ul>
+
+      <div style="margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="note" style="margin:0">입력한 내용은 이 브라우저에만 저장됩니다. <span class="zh">内容只保存在本机浏览器。</span></span>
+        <button class="btn quiet" id="todoClearDone" type="button">완료 항목 지우기 <span class="zh">清除已完成</span></button>
+      </div>
+    </section>
+
+    <!-- 02 D-Day -->
+    <section class="sheet m-dday" aria-labelledby="h-dday">
+      <div class="sh">
+        <h2 id="h-dday">디데이 <span class="zh">日程倒计时</span></h2>
+        <span class="count" id="ddCount">0 <span class="zh">개 / 项</span></span>
+      </div>
+
+      <p class="note" style="margin:0 0 8px">이름과 날짜를 넣고 추가를 누르세요. <span class="zh">填好名称和日期，点“添加”。</span></p>
+      <div class="dd-add">
+        <input class="field" id="ddName" type="text" maxlength="24"
+               placeholder="일정 이름 / 日程名称" autocomplete="off" aria-label="일정 이름 / 日程名称">
+        <input class="field" id="ddDate" type="date" aria-label="날짜 / 日期" style="min-height:44px">
+        <button class="btn solid" id="ddAdd" type="button">추가 <span class="zh">添加</span></button>
+      </div>
+      <p id="ddErr" class="note" role="status" aria-live="polite" style="color:var(--alert);display:none"></p>
+
+      <ul class="dd-list" id="ddList"></ul>
+
+      <p class="note" style="margin-top:auto">D-12는 12일 남음, D+3은 3일 지남을 뜻합니다. <span class="zh">D-12 表示还剩 12 天，D+3 表示已过去 3 天。</span></p>
+    </section>
+
+    <!-- 03 환율 -->
+    <section class="sheet m-rate" aria-labelledby="h-rate">
+      <div class="sh">
+        <h2 id="h-rate">환율 계산 <span class="zh">汇率换算</span></h2>
+        <span class="count"><span class="zh">원 ↔ 위안 / 韩元 ↔ 人民币</span></span>
+      </div>
+
+      <div class="seg" role="group" aria-label="환율 방향 / 换算方向">
+        <button type="button" data-dir="krw2cny" aria-pressed="true">원 → 위안<span class="zh">韩元 → 人民币</span></button>
+        <button type="button" data-dir="cny2krw" aria-pressed="false">위안 → 원<span class="zh">人民币 → 韩元</span></button>
+      </div>
+
+      <div class="amount">
+        <div style="min-width:0">
+          <label class="cap" for="amtInput" style="display:block;font-size:.72rem;color:var(--ink-3)">금액 <span class="zh">金额</span></label>
+          <input class="field" id="amtInput" type="text" inputmode="decimal" value="10000" autocomplete="off" style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">
+        </div>
+        <span class="unit" id="amtUnit">KRW</span>
+      </div>
+
+      <div class="result-line">
+        <p class="cap">계산 결과 <span class="zh">计算结果</span></p>
+        <p class="result-num"><span id="resultNum">—</span><span class="unit" id="resultUnit">CNY</span></p>
+      </div>
+
+      <div class="chips">
+        <button class="btn quiet" type="button" data-quick="10000">1만 원 <span class="zh">1万韩元</span></button>
+        <button class="btn quiet" type="button" data-quick="50000">5만 원 <span class="zh">5万韩元</span></button>
+        <button class="btn quiet" type="button" data-quick="100000">10만 원 <span class="zh">10万韩元</span></button>
+      </div>
+
+      <div class="rate-row">
+        <span>기준 환율 <span class="zh">基准汇率</span></span>
+        <span>1 CNY =</span>
+        <label for="rateInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">1 위안당 원 / 每1元对应韩元</label>
+        <input id="rateInput" type="text" inputmode="decimal" value="196" aria-label="1 위안당 원 / 每1元对应韩元">
+        <span>KRW</span>
+      </div>
+
+      <div class="ref">
+        <p class="cap">빠른 참고 <span class="zh">快速参考</span></p>
+        <div id="refRows"></div>
+      </div>
+
+      <p class="note">기준 환율은 직접 고칠 수 있습니다. 실제 환율은 은행·환전소마다 다릅니다.
+        <span class="zh">基准汇率可以自行修改，实际汇率因银行和兑换点而异。</span></p>
+    </section>
+
+    <!-- 04 생활 표현 -->
+    <section class="sheet m-phrase" aria-labelledby="h-phrase">
+      <div class="sh">
+        <h2 id="h-phrase">생활 표현 카드 <span class="zh">生活用语卡</span></h2>
+        <span class="count"><span class="zh">눌러서 복사 / 点击即复制</span></span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="상황 / 场景">
+        <button class="tab" type="button" role="tab" data-cat="food" aria-selected="true">식당<span class="zh">餐厅</span></button>
+        <button class="tab" type="button" role="tab" data-cat="school" aria-selected="false">교내<span class="zh">校内</span></button>
+        <button class="tab" type="button" role="tab" data-cat="transit" aria-selected="false">교통<span class="zh">交通</span></button>
+        <button class="tab" type="button" role="tab" data-cat="help" aria-selected="false">긴급<span class="zh">紧急</span></button>
+      </div>
+
+      <div class="cards" id="cardGrid" role="tabpanel"></div>
+      <p class="note">말이 잘 안 통해도 괜찮습니다. 화면을 그대로 보여 주면 대부분 통합니다.
+        <span class="zh">说不通也没关系，把屏幕直接给对方看，基本都能明白。</span></p>
+    </section>
+
+  </main>
+
+  <div class="foot">
+    <span>바이브 코딩 과제 작품 · 웹앱 <span class="zh">氛围编程作业作品 · Web 应用</span></span>
+    <span>외부 서버 없이 브라우저에서 바로 실행됩니다. <span class="zh">无需服务器，直接在浏览器打开即可运行。</span></span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* =========================================================
+   유학 생활 도우미 — 앱 로직 / 应用逻辑
+   상태는 하나의 객체에 모으고, 바뀔 때마다 다시 그립니다.
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var KEY = "dgh.v1";
+  var WEEK_KR = ["일", "월", "화", "수", "목", "금", "토"];
+  var WEEK_CN = ["日", "一", "二", "三", "四", "五", "六"];
+
+  /* ---------- 저장 / 存储 ---------- */
+  var store = {
+    ok: true,
+    read: function () {
+      try {
+        return JSON.parse(localStorage.getItem(KEY) || "null");
+      } catch (e) {
+        this.ok = false;
+        return null;
+      }
+    },
+    write: function (data) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch (e) {
+        this.ok = false;
+      }
+    }
+  };
+
+  function uid() {
+    return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* "한국어 / 中文" 형식이면 두 줄로 나눕니다 / 若写成“韩语 / 中文”则拆成两行 */
+  function splitPair(text) {
+    var t = String(text).trim();
+    var parts = t.split(/\s*[\/／]\s*/);
+    if (parts.length >= 2 && parts[0] && parts[1]) {
+      return { kr: parts.slice(0, parts.length - 1).join(" / "), zh: parts[parts.length - 1] };
+    }
+    return { kr: t, zh: "" };
+  }
+
+  /* ---------- 날짜 / 日期 ---------- */
+  function ymd(d) {
+    return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), w: d.getDay() };
+  }
+  function krDate(d) {
+    var p = ymd(d);
+    return p.m + "월 " + p.d + "일 (" + WEEK_KR[p.w] + ")";
+  }
+  function krDateFull(d) {
+    var p = ymd(d);
+    return p.y + "년 " + p.m + "월 " + p.d + "일 " + WEEK_KR[p.w] + "요일";
+  }
+  function zhDate(d) {
+    var p = ymd(d);
+    return p.y + "年" + p.m + "月" + p.d + "日 星期" + WEEK_CN[p.w];
+  }
+  function parseISODate(s) {
+    var a = String(s).split("-");
+    if (a.length !== 3) return null;
+    var y = +a[0], m = +a[1], d = +a[2];
+    if (!y || !m || !d) return null;
+    return new Date(y, m - 1, d);
+  }
+  function daysFromToday(d) {
+    var t = new Date();
+    t.setHours(0, 0, 0, 0);
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.round((x.getTime() - t.getTime()) / 86400000);
+  }
+
+  /* ---------- 숫자 / 数字 ---------- */
+  function parseNum(s) {
+    var n = String(s).replace(/,/g, "").replace(/\s/g, "");
+    if (!/^\d*\.?\d*$/.test(n) || n === "" || n === ".") return null;
+    var v = parseFloat(n);
+    return isFinite(v) ? v : null;
+  }
+  function fmtKRW(n) {
+    return Math.round(n).toLocaleString("ko-KR");
+  }
+  function fmtCNY(n) {
+    if (n === 0) return "0.00";
+    if (n < 0.01) return n.toFixed(4);
+    return n.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  /* ---------- 초기 상태 / 初始状态 ---------- */
+  function seed() {
+    return {
+      todos: [
+        { id: uid(), kr: "예시 · 수강 신청 확인", zh: "示例 · 确认选课", done: true },
+        { id: uid(), kr: "예시 · 기숙사 세탁 카드 충전", zh: "示例 · 宿舍洗衣卡充值", done: false },
+        { id: uid(), kr: "예시 · 중국에 택배 보내기", zh: "示例 · 往中国寄快递", done: false }
+      ],
+      ddays: [
+        { id: uid(), kr: "예시 · 기말고사", zh: "示例 · 期末考试", date: "2026-12-15" },
+        { id: uid(), kr: "예시 · 비자 연장 신청", zh: "示例 · 签证延期申请", date: "2027-01-15" }
+      ],
+      rate: 196,
+      dir: "krw2cny",
+      amount: "10000",
+      cat: "food"
+    };
+  }
+
+  var saved = store.read();
+  var S = saved && saved.todos ? saved : seed();
+
+  function save() {
+    store.write({ todos: S.todos, ddays: S.ddays, rate: S.rate, dir: S.dir, amount: S.amount, cat: S.cat });
+  }
+
+  /* ---------- DOM ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var todoList = $("todoList"), todoInput = $("todoInput"), todoErr = $("todoErr");
+  var ddList = $("ddList"), ddName = $("ddName"), ddDate = $("ddDate"), ddErr = $("ddErr");
+  var amtInput = $("amtInput"), amtUnit = $("amtUnit");
+  var resultNum = $("resultNum"), resultUnit = $("resultUnit"), rateInput = $("rateInput");
+  var cardGrid = $("cardGrid"), toast = $("toast");
+
+  /* ---------- 토스트 / 提示 ---------- */
+  var toastTimer = null;
+  function showToast(kr, zh) {
+    toast.innerHTML = esc(kr) + (zh ? '<span class="zh" style="display:block">' + esc(zh) + "</span>" : "");
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 1900);
+  }
+
+  function showErr(el, kr, zh) {
+    el.innerHTML = esc(kr) + ' <span class="zh" style="display:inline;color:inherit">' + esc(zh) + "</span>";
+    el.style.display = "block";
+    setTimeout(function () { el.style.display = "none"; }, 2600);
+  }
+
+  /* ---------- ① 할 일 / 待办 ---------- */
+  function renderTodos() {
+    var done = S.todos.filter(function (t) { return t.done; }).length;
+    $("todoCount").innerHTML = S.todos.length + ' <span class="zh">개 / 项</span>';
+
+    if (!S.todos.length) {
+      todoList.innerHTML =
+        '<li class="empty">할 일을 적어 보세요. 오늘 급한 것 하나면 충분합니다.' +
+        '<span class="zh">写下要做的事，先从今天最急的一件开始。</span></li>';
+    } else {
+      todoList.innerHTML = S.todos.map(function (t) {
+        return '<li class="todo-item' + (t.done ? " done" : "") + '" data-id="' + t.id + '">' +
+          '<label class="hit"><input class="ck" type="checkbox"' + (t.done ? " checked" : "") +
+          ' aria-label="완료 표시 / 标记完成"></label>' +
+          '<div class="txt">' + esc(t.kr) + (t.zh ? '<span class="zh">' + esc(t.zh) + "</span>" : "") + "</div>" +
+          '<button class="iconbtn" type="button" aria-label="삭제 / 删除" title="삭제 / 删除">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' +
+          "</button></li>";
+      }).join("");
+    }
+
+    $("statStat").textContent = done + " / " + S.todos.length;
+    $("statBar").style.width = (S.todos.length ? (done / S.todos.length) * 100 : 0) + "%";
+  }
+
+  function addTodo() {
+    var v = todoInput.value.trim();
+    if (!v) { showErr(todoErr, "할 일을 입력해 주세요.", "请输入待办内容。"); todoInput.focus(); return; }
+    var pair = splitPair(v);
+    S.todos.unshift({ id: uid(), kr: pair.kr, zh: pair.zh, done: false });
+    todoInput.value = "";
+    save(); renderTodos();
+    showToast("할 일을 추가했습니다.", "已添加待办。");
+  }
+
+  todoList.addEventListener("click", function (e) {
+    var del = e.target.closest(".iconbtn");
+    var row = e.target.closest(".todo-item");
+    if (!row) return;
+    var id = row.getAttribute("data-id");
+    if (del) {
+      S.todos = S.todos.filter(function (t) { return t.id !== id; });
+      save(); renderTodos();
+      showToast("삭제했습니다.", "已删除。");
+    }
+  });
+  todoList.addEventListener("change", function (e) {
+    if (!e.target.classList.contains("ck")) return;
+    var row = e.target.closest(".todo-item");
+    var id = row.getAttribute("data-id");
+    S.todos.forEach(function (t) { if (t.id === id) t.done = e.target.checked; });
+    save(); renderTodos();
+  });
+  $("todoAdd").addEventListener("click", addTodo);
+  todoInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); addTodo(); }
+  });
+  $("todoClearDone").addEventListener("click", function () {
+    var n = S.todos.filter(function (t) { return t.done; }).length;
+    if (!n) { showToast("지울 완료 항목이 없습니다.", "没有已完成的条目。"); return; }
+    S.todos = S.todos.filter(function (t) { return !t.done; });
+    save(); renderTodos();
+    showToast(n + "개를 지웠습니다.", "已清除 " + n + " 项。");
+  });
+
+  /* ---------- ② 디데이 / 倒计时 ---------- */
+  function renderDdays() {
+    $("ddCount").innerHTML = S.ddays.length + ' <span class="zh">개 / 项</span>';
+
+    var items = S.ddays.map(function (d) {
+      var dt = parseISODate(d.date);
+      return { d: d, dt: dt, left: dt ? daysFromToday(dt) : null };
+    }).sort(function (a, b) {
+      var la = a.left === null ? 9999 : a.left;
+      var lb = b.left === null ? 9999 : b.left;
+      if (la >= 0 && lb >= 0) return la - lb;
+      if (la < 0 && lb < 0) return lb - la;
+      return la >= 0 ? -1 : 1;
+    });
+
+    if (!items.length) {
+      ddList.innerHTML =
+        '<li class="empty">시험이나 비자 만료일처럼 놓치면 안 되는 날짜를 넣어 두세요.' +
+        '<span class="zh">考试、签证到期这类不能错过的日子，放进来提醒自己。</span></li>';
+    } else {
+      ddList.innerHTML = items.map(function (it) {
+        var left = it.left;
+        var label, cls = "";
+        if (left === null) { label = "?"; cls = "past"; }
+        else if (left === 0) { label = "D-DAY"; cls = "today"; }
+        else if (left > 0) { label = "D-" + left; cls = ""; }
+        else { label = "D+" + Math.abs(left); cls = "past"; }
+        var dtxt = it.dt ? krDate(it.dt) + ' <span class="zh" style="display:inline">' + WEEK_CN[it.dt.getDay()] + "</span>" : "날짜 없음 / 无日期";
+        return '<li class="dd-item" data-id="' + it.d.id + '">' +
+          '<div class="name">' + esc(it.d.kr) +
+          (it.d.zh ? ' <span class="zh" style="display:block">' + esc(it.d.zh) + "</span>" : "") +
+          '<span class="when">' + dtxt + "</span></div>" +
+          '<span class="badge ' + cls + '">' + label + "</span>" +
+          '<button class="iconbtn" type="button" aria-label="삭제 / 删除" title="삭제 / 删除">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' +
+          "</button></li>";
+      }).join("");
+    }
+
+    var next = items.filter(function (i) { return i.left !== null && i.left >= 0; })[0];
+    $("statNext").innerHTML = next
+      ? esc(next.d.kr) + ' <span class="zh" style="display:inline">D-' + next.left + "</span>"
+      : '<span class="zh" style="display:inline">일정 없음 / 暂无日程</span>';
+  }
+
+  function addDday() {
+    var name = ddName.value.trim();
+    if (!name) { showErr(ddErr, "일정 이름을 입력해 주세요.", "请输入日程名称。"); ddName.focus(); return; }
+    if (!ddDate.value) { showErr(ddErr, "날짜를 선택해 주세요.", "请选择日期。"); ddDate.focus(); return; }
+    var d = parseISODate(ddDate.value);
+    if (!d) { showErr(ddErr, "날짜 형식이 올바르지 않습니다.", "日期格式不正确。"); return; }
+    var pair = splitPair(name);
+    S.ddays.push({ id: uid(), kr: pair.kr, zh: pair.zh, date: ddDate.value });
+    ddName.value = ""; ddDate.value = "";
+    save(); renderDdays();
+    showToast("일정을 추가했습니다.", "已添加日程。");
+  }
+
+  ddList.addEventListener("click", function (e) {
+    if (!e.target.closest(".iconbtn")) return;
+    var row = e.target.closest(".dd-item");
+    var id = row.getAttribute("data-id");
+    S.ddays = S.ddays.filter(function (d) { return d.id !== id; });
+    save(); renderDdays();
+    showToast("삭제했습니다.", "已删除。");
+  });
+  $("ddAdd").addEventListener("click", addDday);
+  ddName.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addDday(); } });
+
+  /* ---------- ③ 환율 / 汇率 ---------- */
+  function renderRate() {
+    var rate = S.rate;
+    var amt = parseNum(S.amount);
+    amtInput.value = S.amount;
+
+    document.querySelectorAll("[data-dir]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-dir") === S.dir ? "true" : "false");
+    });
+
+    var fromKRW = S.dir === "krw2cny";
+    amtUnit.textContent = fromKRW ? "KRW" : "CNY";
+    resultUnit.textContent = fromKRW ? "CNY" : "KRW";
+
+    if (amt === null) {
+      resultNum.textContent = "—";
+      renderRef(rate);
+      return;
+    }
+    var out = fromKRW ? amt / rate : amt * rate;
+    resultNum.textContent = fromKRW ? fmtCNY(out) : fmtKRW(out);
+    renderRef(rate);
+  }
+
+  /* 빠른 참고 / 快速参考 */
+  var REF_AMOUNTS = [1000, 5000, 10000, 50000];
+  function renderRef(rate) {
+    var box = $("refRows");
+    if (!box) return;
+    box.innerHTML = REF_AMOUNTS.map(function (a) {
+      return '<div class="ref-row"><span>' + fmtKRW(a) + "원</span>" +
+        '<span class="v">≈ ' + fmtCNY(a / rate) + " CNY</span></div>";
+    }).join("");
+  }
+
+  document.querySelectorAll("[data-dir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      S.dir = b.getAttribute("data-dir");
+      save(); renderRate();
+    });
+  });
+
+  amtInput.addEventListener("input", function () {
+    var raw = amtInput.value;
+    if (/^\d*\.?\d*$/.test(raw.replace(/,/g, ""))) {
+      S.amount = raw;
+      save(); renderRate();
+    }
+  });
+  amtInput.addEventListener("blur", function () { amtInput.value = S.amount; });
+
+  rateInput.addEventListener("input", function () {
+    var v = parseNum(rateInput.value);
+    if (v !== null && v > 0) { S.rate = v; save(); renderRate(); }
+  });
+  rateInput.addEventListener("blur", function () {
+    var v = parseNum(rateInput.value);
+    if (v === null || v <= 0) {
+      showToast("환율은 0보다 큰 숫자로 입력해 주세요.", "汇率请填写大于 0 的数字。");
+    } else {
+      S.rate = v;
+      save();
+    }
+    rateInput.value = S.rate;
+    renderRate();
+  });
+
+  document.querySelectorAll("[data-quick]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      S.amount = b.getAttribute("data-quick");
+      S.dir = "krw2cny";
+      save(); renderRate();
+    });
+  });
+
+  /* ---------- ④ 생활 표현 카드 / 生活用语卡 ---------- */
+  var CARDS = {
+    food: [
+      { kr: "이거 하나 주세요.", zh: "请给我来一份这个。" },
+      { kr: "맵지 않게 해 주세요.", zh: "请做得不要太辣。" },
+      { kr: "포장해 주세요.", zh: "请帮我打包。" },
+      { kr: "카드로 계산할게요.", zh: "我用卡结账。" },
+      { kr: "물 좀 주세요.", zh: "请给我一杯水。" },
+      { kr: "여기 앉아도 돼요?", zh: "可以坐这里吗？" }
+    ],
+    school: [
+      { kr: "수강 신청은 어디서 해요?", zh: "在哪里选课？" },
+      { kr: "이 서류는 어디에 내면 돼요?", zh: "这份材料要交到哪里？" },
+      { kr: "출석 인정 받을 수 있을까요?", zh: "可以给我算出勤吗？" },
+      { kr: "교수님, 메일 확인 부탁드립니다.", zh: "教授，麻烦您查看一下邮件。" },
+      { kr: "과제 마감이 언제예요?", zh: "作业截止是什么时候？" },
+      { kr: "시험 범위를 알려 주세요.", zh: "请告诉我考试范围。" }
+    ],
+    transit: [
+      { kr: "이 주소로 가 주세요.", zh: "请去这个地址。" },
+      { kr: "여기서 세워 주세요.", zh: "请在这里停车。" },
+      { kr: "교통카드 충전할 수 있어요?", zh: "可以给交通卡充值吗？" },
+      { kr: "막차가 몇 시예요?", zh: "末班车是几点？" },
+      { kr: "여기서 지하철역까지 걸어갈 수 있어요?", zh: "从这里能走到地铁站吗？" },
+      { kr: "버스 요금이 얼마예요?", zh: "公交车费是多少？" }
+    ],
+    help: [
+      { kr: "도와주세요.", zh: "请帮帮我。" },
+      { kr: "근처 병원이 어디예요?", zh: "附近的医院在哪里？" },
+      { kr: "분실했어요.", zh: "我的东西丢了。" },
+      { kr: "한국어를 잘 못해요. 천천히 말해 주세요.", zh: "我韩语不太好，请说慢一点。" },
+      { kr: "경찰서에 신고하고 싶어요.", zh: "我想去警察局报案。" },
+      { kr: "중국어 할 수 있는 분 계세요?", zh: "有会说中文的人吗？" }
+    ]
+  };
+
+  function renderCards() {
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-cat") === S.cat ? "true" : "false");
+    });
+    var list = CARDS[S.cat] || CARDS.food;
+    cardGrid.innerHTML = list.map(function (c, i) {
+      return '<div class="pcard">' +
+        '<p class="kr">' + esc(c.kr) + "</p>" +
+        '<p class="zh">' + esc(c.zh) + "</p>" +
+        '<button class="copy hit44" type="button" data-i="' + i + '">복사 <span class="zh">复制</span></button>' +
+        "</div>";
+    }).join("");
+  }
+
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      S.cat = t.getAttribute("data-cat");
+      save(); renderCards();
+    });
+  });
+
+  cardGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".copy");
+    if (!btn) return;
+    var c = CARDS[S.cat][+btn.getAttribute("data-i")];
+    copyText(c.kr + " / " + c.zh);
+  });
+
+  function copyText(text) {
+    function done() { showToast("복사했습니다.", "已复制，可以直接粘贴。"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { showToast("복사가 막혔습니다. 문장을 직접 선택해 주세요.", "复制失败，请手动选中文字。"); }
+    }
+  }
+
+  /* ---------- 오늘 / 今天 ---------- */
+  function renderToday() {
+    var now = new Date();
+    $("todayKr").textContent = krDate(now);
+    $("todayZh").textContent = zhDate(now);
+  }
+
+  /* ---------- 시작 / 启动 ---------- */
+  renderToday();
+  renderTodos();
+  renderDdays();
+  rateInput.value = S.rate;
+  renderRate();
+  renderCards();
+
+  if (!store.ok) {
+    var w = document.createElement("p");
+    w.className = "note";
+    w.style.cssText = "margin:0 0 16px;color:var(--alert)";
+    w.textContent = "이 브라우저에서는 자동 저장이 막혀 있습니다. 새로 고치면 입력한 내용이 사라집니다. / 该浏览器禁用了自动保存，刷新后内容会丢失。";
+    document.querySelector(".modules").before(w);
+  }
+})();
+</script>
+</body>
+</html>
